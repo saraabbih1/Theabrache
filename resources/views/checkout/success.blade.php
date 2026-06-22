@@ -1,0 +1,5 @@
+@extends('layouts.store')
+@section('title', 'Order Confirmed')
+@section('content')
+<section class="container-site py-24 text-center"><div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-cream text-3xl text-gold">✓</div><p class="mt-7 text-xs uppercase tracking-[.25em] text-gold">Order confirmed</p><h1 class="mt-3 text-6xl">Thank you, {{ $order->customer->name }}.</h1><p class="mx-auto mt-5 max-w-lg text-sm leading-7 text-stone-600">Your order <strong>{{ $order->order_number }}</strong> has been received. We’ll carefully prepare your jewelry and contact you with delivery details.</p><div class="mx-auto mt-9 max-w-md bg-cream p-6 text-left text-sm"><div class="flex justify-between"><span>Order total</span><strong>{{ number_format($order->total, 2) }} MAD</strong></div><div class="mt-3 flex justify-between"><span>Status</span><span class="capitalize">{{ $order->status }}</span></div></div><a class="btn-outline mt-9" href="{{ route('products.index') }}">Continue exploring</a></section>
+@endsection

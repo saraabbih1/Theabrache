@@ -1,0 +1,5 @@
+@extends('layouts.store')
+@section('title', 'Contact')
+@section('content')
+<section class="container-site grid gap-14 py-20 md:grid-cols-2"><div><p class="text-xs uppercase tracking-[.25em] text-gold">Let’s talk</p><h1 class="mt-4 text-7xl">We’d love to<br>hear from you.</h1><p class="mt-6 max-w-md text-sm leading-8 text-stone-600">Questions about a piece, your order, or caring for your jewelry? Send us a note and we’ll reply within two business days.</p><div class="mt-9 space-y-2 text-sm"><p>hello@theabrache.com</p><p>+212 600 000 000</p><p>Marrakech, Morocco</p></div></div><form method="POST" action="{{ route('contact.send') }}" class="bg-cream p-7 sm:p-10">@csrf<div class="mb-5"><label class="label">Your name</label><input class="input" name="name" value="{{ old('name') }}" required></div><div class="mb-5"><label class="label">Email address</label><input class="input" type="email" name="email" value="{{ old('email') }}" required></div><div class="mb-6"><label class="label">Message</label><textarea class="input" rows="6" name="message" required>{{ old('message') }}</textarea></div><button class="btn-primary">Send message</button></form></section>
+@endsection

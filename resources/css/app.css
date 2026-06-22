@@ -1,0 +1,27 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --color-cream: #f7f3ed;
+    --color-sand: #e9dfd2;
+    --color-gold: #b58a52;
+    --color-ink: #241f1b;
+}
+
+@layer base {
+    body { @apply bg-[#fdfcf9] text-ink antialiased; }
+    h1, h2, h3 { @apply font-serif; }
+}
+
+@layer components {
+    .container-site { @apply mx-auto max-w-7xl px-5 sm:px-8; }
+    .btn-primary { @apply inline-flex items-center justify-center bg-ink px-7 py-3 text-xs font-semibold uppercase tracking-[.2em] text-white transition hover:bg-gold; }
+    .btn-outline { @apply inline-flex items-center justify-center border border-ink px-7 py-3 text-xs font-semibold uppercase tracking-[.2em] transition hover:bg-ink hover:text-white; }
+    .input { @apply w-full border border-[#ddd4c9] bg-white px-4 py-3 text-sm outline-none transition focus:border-gold focus:ring-1 focus:ring-gold; }
+    .label { @apply mb-2 block text-xs font-semibold uppercase tracking-[.15em] text-stone-600; }
+}
